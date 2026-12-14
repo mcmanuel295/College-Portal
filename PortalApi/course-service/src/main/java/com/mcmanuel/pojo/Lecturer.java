@@ -1,0 +1,24 @@
+package com.mcmanuel.pojo;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mcmanuel.enums.Department;
+import jakarta.persistence.Embeddable;
+import lombok.*;
+
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Embeddable
+@JsonInclude(JsonInclude.Include.NON_DEFAULT)
+public class Lecturer {
+
+    private String firstname;
+    private String lastname;
+    private String staffId;
+    private String fullName;
+
+//    private Department department;
+
+}

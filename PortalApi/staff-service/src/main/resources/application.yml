@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: staff-service
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3308/staffDb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=30000&socketTimeout=60000}
+    username: ${DB-USERNAME:root}
+    password: ${DB_PASSWORD:staff}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:mcmanuel755@gmail.com}
+    password: ${GMAIL_PASSWORD:password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_KEY}
+
+  kafka:
+    consumer:
+      group-id: lecturer
+
+server:
+  port: 8081
+
+TOKEN_EXPIRATION : 3600000
+
+jwt_secret: ${JWT_SECRET_KEY}
+
+aws:
+  s3:
+    access-key: ${AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_KEY}
+    bucket-name: ${AWS_BUCKET_NAME}
