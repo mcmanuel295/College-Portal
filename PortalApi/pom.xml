@@ -24,11 +24,7 @@
     <modules>
         <module>student-service</module>
         <module>course-service</module>
-<<<<<<< HEAD
         <module>staff-service</module>
-=======
-        <module>admin-service</module>
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
         <module>payment-service</module>
 		<module>shared-entity-module</module>
 	</modules>
