@@ -4,7 +4,10 @@ import com.mcmanuel.client.StaffClient;
 import com.mcmanuel.client.StudentClient;
 import com.mcmanuel.domain.grade.Grade;
 import com.mcmanuel.domain.grade.GradeRepository;
+<<<<<<< HEAD
 import com.mcmanuel.pojo.LecturerCourseUpdate;
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 import com.mcmanuel.pojo.Student;
 import com.mcmanuel.exception.CourseNotFoundException;
 import com.mcmanuel.pojo.Lecturer;
@@ -76,7 +79,10 @@ public class CourseServiceImp implements CourseService {
         return Mapper.toDto(courseRepo.save(course));
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     @Override
     public boolean deleteCourseByTitle(String courseTitle) {
         Course course = courseRepo.findByCourseTitle(courseTitle.toUpperCase()).orElseThrow(()->new CourseNotFoundException("Course Not Found"));
@@ -136,10 +142,15 @@ public class CourseServiceImp implements CourseService {
 //    This uses staff client
     @Override
     public String assignedLecturers(String courseCode,List<String> staffNumbers) {
+<<<<<<< HEAD
         System.out.println(staffClient.findStaffByStaffId(staffNumbers.getFirst()).getStaffId());
 
         Optional<String> invalidStaffId = staffNumbers.stream()
                 .filter(staffNumber -> staffClient.findStaffByStaffId(staffNumber)== null)
+=======
+        Optional<String> invalidStaffId = staffNumbers.stream()
+                .filter(staffNumber -> staffClient.findStaffByStaffId(staffNumber) == null)
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
                 .findAny();
         if (invalidStaffId.isPresent()) {
             throw new RuntimeException("one or more invalid staff Id");
@@ -147,8 +158,11 @@ public class CourseServiceImp implements CourseService {
 
         Course course= courseRepo.findByCourseCode(courseCode.toUpperCase()).orElseThrow(()->new CourseNotFoundException("Course Not Found"));
         course.setAssignedLecturers(staffNumbers);
+<<<<<<< HEAD
 
         staffNumbers.forEach( staffId ->sendLecturerAssignmentNotification(staffId,courseCode,true));
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
         courseRepo.save(course);
         return "lecturers assigned";
     }
@@ -167,17 +181,22 @@ public class CourseServiceImp implements CourseService {
       Course course= courseRepo.findByCourseCode(courseCode.toUpperCase()).orElseThrow(()->new CourseNotFoundException("Course Not Found"));
 
       if(course.getAssignedLecturers().stream().anyMatch((id)-> staffClient.findStaffByStaffId(id) !=null) ){
+<<<<<<< HEAD
          course.getAssignedLecturers().forEach((staffId) -> {
              course.getAssignedLecturers().remove(staffId);
              sendLecturerAssignmentNotification(staffId,courseCode,false);
          });
 
+=======
+         course.getAssignedLecturers().forEach((staffId) -> course.getAssignedLecturers().remove(staffId));
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
       }
       courseRepo.save(course);
       return "lecturers assigned";
     }
 
     @Override
+<<<<<<< HEAD
     public void sendLecturerAssignmentNotification(String staffId, String courseCode,boolean assign) {
 
         template.send("staff-assign-topic", staffId, new LecturerCourseUpdate(courseCode,assign));
@@ -186,6 +205,8 @@ public class CourseServiceImp implements CourseService {
 
 
     @Override
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     public void sendCourseNotification(String courseCode, String message) {
         CourseDto dto = getCourseByCode(courseCode);
         String key = "course/" + dto.courseCode();
@@ -195,8 +216,11 @@ public class CourseServiceImp implements CourseService {
     }
 
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     @Override
     public void sendGrade(String courseCode,Grade grade) {
 

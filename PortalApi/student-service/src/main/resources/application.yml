@@ -52,11 +52,14 @@ spring:
           writetimeout: 30000
           debug: true
 
+<<<<<<< HEAD
   ai:
     google:
       genai:
         api-key: ${GEMINI_KEY}
 
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 #  profiles:
 #    active:
 #      - dev
@@ -82,6 +85,10 @@ logging:
 
 TOKEN_EXPIRATION : 3600000
 jwt_secret: ${JWT_SECRET_KEY}
+<<<<<<< HEAD
+=======
+google_gemini_key: ${GEMINI_KEY}
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 
 aws:
   s3:

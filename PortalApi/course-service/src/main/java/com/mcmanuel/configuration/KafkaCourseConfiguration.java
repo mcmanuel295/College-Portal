@@ -30,12 +30,15 @@ public class KafkaCourseConfiguration {
     }
 
     @Bean
+<<<<<<< HEAD
     public NewTopic staffAssignTopic(){
         return new NewTopic("staff-assign-topic",5, (short) 1);
     }
 
 
     @Bean
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     public Map<String,Object> producerConfig(){
         Map<String,Object> props =new HashMap<>();
 

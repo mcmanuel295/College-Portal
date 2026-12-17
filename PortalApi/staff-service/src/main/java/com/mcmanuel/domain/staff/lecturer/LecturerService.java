@@ -37,8 +37,11 @@ public interface LecturerService extends StaffService<LecturerDto> {
     @Override
     List<String> getStaffList(String department);
 
+<<<<<<< HEAD
     void updateLecturerCourse(String staffId,String courseCode, boolean assign);
 
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     //Course operation
 
     List<String> getCourseStudents(String courseCode, int pageNo, int pageSize);

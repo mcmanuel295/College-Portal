@@ -22,8 +22,11 @@ public interface CourseService{
 
     CourseDto updateCourse(String courseTitle,CourseRequest courseRequest);
 
+<<<<<<< HEAD
     void sendLecturerAssignmentNotification(String staffId,String courseCode,boolean assign);
 
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     void sendCourseNotification(String courseCode,String message);
 
     void sendGrade(String courseCode, Grade grade);

@@ -3,9 +3,15 @@ spring:
     name: staff-service
 
   datasource:
+<<<<<<< HEAD
     url: ${DB_URL:jdbc:mysql://127.0.0.1:3308/staffDb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=30000&socketTimeout=60000}
     username: ${DB-USERNAME:root}
     password: ${DB_PASSWORD:staff}
+=======
+    url: jdbc:mysql://127.0.0.1:3308/staffDb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=30000&socketTimeout=60000
+    username: root
+    password: staff
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -17,7 +23,11 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: ${MAIL_USERNAME:mcmanuel755@gmail.com}
+<<<<<<< HEAD
     password: ${GMAIL_PASSWORD:password}
+=======
+    password: ${GMAIL_PASSWORD:}
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     properties:
       mail:
         smtp:
@@ -33,10 +43,13 @@ spring:
       genai:
         api-key: ${GEMINI_KEY}
 
+<<<<<<< HEAD
   kafka:
     consumer:
       group-id: lecturer
 
+=======
+>>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 server:
   port: 8081
 
