@@ -18,30 +18,22 @@ import com.mcmanuel.email.EmailService;
 import com.mcmanuel.enums.Role;
 import com.mcmanuel.exception.StaffNotFoundException;
 import com.mcmanuel.exception.DepartmentNotFoundException;
-<<<<<<< HEAD
 import com.mcmanuel.pojo.LecturerCourseUpdate;
-=======
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 import com.mcmanuel.pojo.RegisterRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-<<<<<<< HEAD
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
-=======
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -213,7 +205,6 @@ public class LecturerServiceImpl extends StaffServiceImpl<LecturerDto> implement
     }
 
     @Override
-<<<<<<< HEAD
     public void updateLecturerCourse(String staffId, String courseCode, boolean assign) {
         Lecturer lecturer = (Lecturer)lecturerRepo.findByStaffId(staffId).orElseThrow(()->new StaffNotFoundException("Staff "+staffId+" not found"));
 
@@ -227,8 +218,6 @@ public class LecturerServiceImpl extends StaffServiceImpl<LecturerDto> implement
     }
 
     @Override
-=======
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     public String makeAdmin(String staffId) {
         Lecturer lecturer = (Lecturer) lecturerRepo.findByStaffId(staffId).orElseThrow(() -> new StaffNotFoundException("Lecturer with Id Not Found "+staffId));
 
@@ -261,11 +250,7 @@ public class LecturerServiceImpl extends StaffServiceImpl<LecturerDto> implement
 
     @Override
     public String sendNotification(String courseCode, String message) {
-<<<<<<< HEAD
         return courseClient.sendCourseNotification(courseCode,message);
-=======
-        return courseClient.sendNotification(courseCode,message);
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
     }
 
     @Override
@@ -278,13 +263,10 @@ public class LecturerServiceImpl extends StaffServiceImpl<LecturerDto> implement
         return courseClient.gradeStudents(courseCode,grades);
     }
 
-<<<<<<< HEAD
     @KafkaListener(topics = "staff-assign-topic",groupId = "${spring.kafka.consumer.group-id}")
     private void lecturerListener(@Header(KafkaHeaders.RECEIVED_KEY) String staffId, @Payload LecturerCourseUpdate lecturerCourseUpdate){
         System.out.println("staffId from kafka is "+staffId+" and "+lecturerCourseUpdate.courseCode()+" "+lecturerCourseUpdate.assign());
         updateLecturerCourse(staffId,lecturerCourseUpdate.courseCode(),lecturerCourseUpdate.assign());
 
     }
-=======
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 }

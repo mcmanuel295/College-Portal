@@ -18,11 +18,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 
-<<<<<<< HEAD
 import java.io.File;
 
-=======
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 @ConfigurationPropertiesScan
 @EnableScheduling
 @EnableAsync
@@ -54,11 +51,8 @@ public class StudentApplication {
                                 .faculty(Faculty.SCIENCE)
                                 .department(Department.COMPUTER_SCIENCE)
                                 .phoneNumber("09081199688")
-<<<<<<< HEAD
                                 .file(new File("C://Users/USER/Pictures/Camera Roll/WIN_20240610_14_18_48_Pro.jpg"))
-=======
 //                            .file()
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
                                 .createPassword("1234")
                                 .confirmPassword("1234")
                                 .build());

@@ -14,11 +14,8 @@ public interface CourseClient {
     List<String> getCourseStudents(@PathVariable String courseCode, @RequestParam(required = false,defaultValue = "0") int pageNo, @RequestParam(required = false,defaultValue = "10") int pageSize);
 
     @PostMapping("/{courseCode}/notification")
-<<<<<<< HEAD
     String sendCourseNotification(@PathVariable String courseCode, @RequestBody String message);
-=======
     String sendNotification(@PathVariable String courseCode, @RequestBody String message);
->>>>>>> b7bc713b220e64ff7364ce93602269a728dc7eeb
 
     @PostMapping("/{courseCode}/grade")
     String sendGrade(@PathVariable String courseCode, @RequestBody Grade grade);
