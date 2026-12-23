@@ -23,9 +23,7 @@ public class KafkaStaffConfiguration {
         prop.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         prop.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, JacksonJsonDeserializer.class);
         prop.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
-        prop.put(JacksonJsonDeserializer.TRUSTED_PACKAGES,"xom.mcmanuel.pojo");
-        prop.put(JacksonJsonDeserializer.USE_TYPE_INFO_HEADERS,false);
-        prop.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, LecturerCourseUpdate.class);
+        prop.put(JacksonJsonDeserializer.TRUSTED_PACKAGES,"com.mcmanuel.pojo");
 
         return new DefaultKafkaConsumerFactory<>(prop);
     }
